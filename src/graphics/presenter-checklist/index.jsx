@@ -1,0 +1,9 @@
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {ResearchGraphic} from '../../core/research-graphics.jsx';
+import {PlaceholderFace} from '../../core/placeholders.jsx';
+export const meta = {"slug": "presenter-checklist", "name": "Presenter Checklist", "category": "Annotations", "kind": "overlay", "purpose": "Checks off a short list over footage.", "whenToUse": "Use as a checklist while speaking.", "avoid": "Long labels and too many list items.", "durationInFrames": 180, "props": [{"name": "theme", "type": "theme | string", "default": "studio", "description": "Skin."}, {"name": "title", "type": "string", "default": "Presenter Checklist", "description": "Panel heading."}, {"name": "items", "type": "string[]", "default": "example values", "description": "Short checklist items."}, {"name": "children", "type": "ReactNode | src", "default": "none", "description": "Optional underlying footage."}, {"name": "completedCount", "type": "number", "default": "automatic", "description": "Number of items checked. Omit for automatic sequential checks."}, {"name": "position", "type": "{x, y}", "default": "{x: 110, y: 220}", "description": "Top-left position in 1920x1080 pixels."}], "sources": [{"creator": "Marques Brownlee", "videoId": "c347oYQO57A", "t": "4:37", "seconds": 277, "note": "A checklist overlay beside the presenter; adapted for reuse."}]};
+export default function Graphic({theme='studio', title="Presenter Checklist", items, values, completedCount, position, children}) {
+  return <ResearchGraphic variant="checklist" kind="overlay" theme={theme} title={title} items={items} values={values} completedCount={completedCount} position={position} children={children}/>;
+}
+export function Example({theme}) { return <AbsoluteFill><PlaceholderFace/><Graphic theme={theme} title="Before you ship"/></AbsoluteFill>; }

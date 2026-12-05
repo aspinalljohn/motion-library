@@ -1,0 +1,26 @@
+name: Graphic request
+description: Ask for a motion graphic that isn't in the library yet.
+title: "Request: "
+labels: ["graphic request"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: Describe the graphic and the moment in a video you'd use it.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you see it?
+      description: Video link with a timestamp, if you have one.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Scene (full frame)
+        - Overlay (over footage)
+        - Wrapper (transforms footage)
+        - Not sure

@@ -1,0 +1,49 @@
+{
+  "name": "motion-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "dev": "vite --config library/vite.config.js",
+    "build": "node scripts/build-catalog.mjs && vite build --config library/vite.config.js",
+    "catalog": "node scripts/build-catalog.mjs",
+    "test": "node --test tests/registry.test.mjs tests/install.test.mjs",
+    "stills": "node scripts/render-stills.mjs",
+    "test:render": "node --test tests/render.test.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.524",
+    "@remotion/cli": "4.0.524",
+    "@remotion/motion-blur": "4.0.524",
+    "@remotion/player": "4.0.524",
+    "@remotion/renderer": "4.0.524",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "remotion": "4.0.524"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "vite": "^6.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.25.12": true
+  },
+  "description": "Skinnable Remotion motion graphics for video edits: scenes, overlays and footage wrappers, with a catalog for AI edit agents.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aspinalljohn/motion-library"
+  },
+  "homepage": "https://github.com/aspinalljohn/motion-library#readme",
+  "bugs": "https://github.com/aspinalljohn/motion-library/issues",
+  "keywords": [
+    "remotion",
+    "motion-graphics",
+    "video",
+    "react",
+    "video-editing",
+    "templates"
+  ]
+}
