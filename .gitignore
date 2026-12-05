@@ -4,3 +4,4 @@ out/
 library/dist/
 *.mp4
 .vercel
+.env*.local
