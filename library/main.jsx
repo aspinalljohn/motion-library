@@ -131,9 +131,15 @@ import ${pascal(m.slug)} from './motion-library/graphics/${m.slug}/index.jsx';
             <div><h4>When to use it</h4><p>{m.whenToUse}</p></div>
             {m.avoid && <div><h4>Avoid</h4><p>{m.avoid}</p></div>}
             <div className="src"><h4>Where it came from</h4><ul>
-              {m.sources.map((s, i) => (
-                <li key={i}><a href={`https://youtu.be/${s.videoId}?t=${Math.floor(s.seconds)}`} target="_blank" rel="noreferrer">{s.creator} at {s.t}</a>{s.note ? <span style={{color: 'var(--muted)'}}>: {s.note}</span> : null}</li>
-              ))}
+              {m.sources.map((s, i) => {
+                const label = `${s.creator} at ${s.t}`;
+                const href = /^[A-Za-z0-9_-]{11}$/.test(s.videoId)
+                  ? `https://youtu.be/${s.videoId}?t=${Math.floor(s.seconds)}`
+                  : null;
+                return (
+                  <li key={i}>{href ? <a href={href} target="_blank" rel="noreferrer">{label}</a> : label}{s.note ? <span style={{color: 'var(--muted)'}}>: {s.note}</span> : null}</li>
+                );
+              })}
             </ul></div>
           </div>
         </div>

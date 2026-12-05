@@ -30,7 +30,13 @@ const catalog = {
     defaultDurationInFrames: m.durationInFrames, defaultSeconds: +(m.durationInFrames / 30).toFixed(2),
     import: `./motion-library/graphics/${m.slug}/index.jsx`,
     props: m.props,
-    sources: m.sources.map((s) => ({...s, url: `https://youtu.be/${s.videoId}?t=${Math.floor(s.seconds)}`})),
+    sources: m.sources.map((s) => {
+      const entry = {...s};
+      if (/^[A-Za-z0-9_-]{11}$/.test(s.videoId)) {
+        entry.url = `https://youtu.be/${s.videoId}?t=${Math.floor(s.seconds)}`;
+      }
+      return entry;
+    }),
   })),
 };
 fs.writeFileSync(path.join(root, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');

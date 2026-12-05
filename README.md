@@ -92,7 +92,7 @@ Each graphic credits the video where the technique was spotted (creator, video a
 
 ## Licence
 
-The code in this repo is MIT. See [LICENSE](LICENSE).
+The code in this repo is MIT. See [LICENSE](LICENSE). A short Remotion licence note is also in [NOTICE](NOTICE).
 
 **Remotion has its own licence and is not MIT.** It is free for individuals and companies of up to 3 people. Bigger companies need a Remotion company licence. Read [remotion.dev/license](https://www.remotion.dev/license) before you use this commercially.
 
