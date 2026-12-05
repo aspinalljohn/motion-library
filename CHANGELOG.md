@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12-05)
+
+- Live library site: https://open-motion-library.vercel.app
+- Library page: Star on GitHub button; skin switcher hidden when only one skin exists.
+- `npm run build` also publishes `catalog.json` with the site.
+- `vercel.json` so the repo deploys to Vercel as is.
+
 ## 1.0.0 (2026-12-05)
 
 First public release.

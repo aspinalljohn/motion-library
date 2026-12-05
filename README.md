@@ -4,6 +4,8 @@
 
 Every graphic reads its colours, fonts, corners and shadows from one theme object. Write one skin file and the whole library renders in your brand.
 
+**[Browse all 122 live →](https://open-motion-library.vercel.app)** Play them, search them, copy the install line.
+
 ![A sample of graphics from the library](media/preview.png)
 
 ## Why this exists

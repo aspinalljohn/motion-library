@@ -13,6 +13,24 @@ const NUM = Object.fromEntries(ordered.map((g, i) => [g.meta.slug, i + 1]));
 // Builds can limit which skins the page shows: VITE_SKINS=studio,mybrand
 const VISIBLE_SKINS = (import.meta.env.VITE_SKINS || '').split(',').map((x) => x.trim()).filter((x) => SKINS.includes(x));
 const PAGE_SKINS = VISIBLE_SKINS.length ? VISIBLE_SKINS : SKINS;
+// Public builds set VITE_REPO_URL (library/.env.production) to show a Star button.
+const REPO_URL = import.meta.env.VITE_REPO_URL || '';
+
+function StarButton() {
+  const [stars, setStars] = useState(null);
+  useEffect(() => {
+    const m = REPO_URL.match(/github\.com\/([^/]+\/[^/#?]+)/);
+    if (!m) return;
+    fetch(`https://api.github.com/repos/${m[1]}`).then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && typeof d.stargazers_count === 'number' && setStars(d.stargazers_count)).catch(() => {});
+  }, []);
+  return (
+    <a className="star" href={REPO_URL} target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+      Star on GitHub{stars !== null && <b>{stars.toLocaleString()}</b>}
+    </a>
+  );
+}
 const pascal = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 
 function Preview({slug, skin}) {
@@ -167,12 +185,15 @@ function App() {
     <>
       <header className="top">
         <div className="bar">
-          <div className="brand"><h1>Motion Library</h1><span>{graphics.length} graphics · {PAGE_SKINS.length} skins</span></div>
-          <div className="seg" role="group" aria-label="Skin">
-            {PAGE_SKINS.map((s) => <button key={s} aria-pressed={s === skin} onClick={() => setSkin(s)}>{THEMES[s].name}</button>)}
-          </div>
+          <div className="brand"><h1>Motion Library</h1><span>{graphics.length} graphics{PAGE_SKINS.length > 1 ? ` · ${PAGE_SKINS.length} skins` : ''}</span></div>
+          {PAGE_SKINS.length > 1 && (
+            <div className="seg" role="group" aria-label="Skin">
+              {PAGE_SKINS.map((s) => <button key={s} aria-pressed={s === skin} onClick={() => setSkin(s)}>{THEMES[s].name}</button>)}
+            </div>
+          )}
           <label className="toggle"><input id="playall" type="checkbox" checked={playAll} onChange={(e) => setPlayAll(e.target.checked)} />Play all</label>
           <input id="search" className="search" type="search" placeholder="Search graphics" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search graphics" />
+          {REPO_URL && <StarButton />}
         </div>
         <nav className="chips" aria-label="Categories">
           <button className="chip" aria-pressed={cat === 'All'} onClick={() => setCat('All')}>All<b>{graphics.length}</b></button>

@@ -1,12 +1,12 @@
 {
   "name": "motion-library",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.jsx",
     "dev": "vite --config library/vite.config.js",
-    "build": "node scripts/build-catalog.mjs && vite build --config library/vite.config.js",
+    "build": "node scripts/build-catalog.mjs && vite build --config library/vite.config.js && cp catalog.json library/dist/catalog.json",
     "catalog": "node scripts/build-catalog.mjs",
     "test": "node --test tests/registry.test.mjs tests/install.test.mjs",
     "stills": "node scripts/render-stills.mjs",
